@@ -1,6 +1,6 @@
 # Skådis Enabler
 
-![Skådis Enabler in SolidCraft](images/hero.png)
+![Skådis Enabler in SolidCraft](images/hero.jpg)
 
 A SolidCraft plugin for designing pegboards, cutting slots, and adding mounting pegs compatible with Skådis pegboard accessories and accessories holders.
 
