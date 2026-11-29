@@ -1,7 +1,7 @@
 {
   "id": "skadis-enabler",
   "name": "Skådis Enabler",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Skådis pegboard generator, slot cutter, and peg attachment tool for SolidCraft.",
   "capabilities": [
     "commands@0.1"

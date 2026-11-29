@@ -531,7 +531,7 @@ impl SkadisPlugin {
         let cx_0 = pad_x + 2.5;
         let cy_0 = pad_y + 7.5;
 
-        let width = ((cols - 1) as f64) * 40.0 + 2.0 * cx_0;
+        let width = ((cols - 1) as f64) * 20.0 + 2.0 * cx_0;
         let height = ((rows - 1) as f64) * 20.0 + 2.0 * cy_0;
 
         // 0. Inspect document parameters
@@ -627,12 +627,11 @@ impl SkadisPlugin {
 
         // 3. Staggered slots
         let mut slot_count = 0;
-        for r in 0..rows {
-            let cy = cy_0 + (r as f64) * 20.0;
-            let row_offset = if r % 2 != 0 { 20.0 } else { 0.0 };
-            for c in 0..cols {
-                let cx = cx_0 + (c as f64) * 40.0 + row_offset;
-                if cx <= width - cx_0 + 0.1 {
+        for c in 0..cols {
+            let cx = cx_0 + (c as f64) * 20.0;
+            for r in 0..rows {
+                if (c + r) % 2 == 0 {
+                    let cy = cy_0 + (r as f64) * 20.0;
                     let p0_y = cy - 7.5;
                     let p1_y = cy + 7.5;
                     let slot_params = format!(

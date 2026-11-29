@@ -76,8 +76,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "skadis_plugin"
-version = "1.0.0"
+name = "skadis-enabler"
+version = "1.5.2"
 dependencies = [
  "serde",
  "serde_json",
