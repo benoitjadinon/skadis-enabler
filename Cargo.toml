@@ -1,0 +1,15 @@
+[package]
+name = "skadis-enabler"
+version = "1.5.1"
+edition = "2021"
+description = "Skådis pegboard generator, slot cutter, and peg attachment tool for SolidCraft."
+license = "MIT"
+repository = "https://github.com/benoitjadinon/skadis-enabler"
+
+[lib]
+name = "skadis_plugin"
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }
+serde_json = { version = "1.0", default-features = false, features = ["alloc"] }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Subtle surface boundary -->
+  <path d="M8 8 L56 8 M8 56 L56 56" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <!-- Three staggered vertical slots -->
+  <rect x="13" y="14" width="8" height="24" rx="4" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.3"/>
+  <rect x="28" y="26" width="8" height="24" rx="4" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.3"/>
+  <rect x="43" y="14" width="8" height="24" rx="4" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.3"/>
+</svg>

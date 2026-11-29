@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Base wall / mounting plate -->
+  <path d="M10 8 L10 56" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <!-- Peg Standoff Stem (half-pill bottom, flat top) -->
+  <path d="M12 25 L34 25 L34 33 C34 37 30 37 28 37 L12 37 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Hook Pill (full vertical capsule attached to stem end) -->
+  <rect x="34" y="16" width="8" height="30" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+  <circle cx="38" cy="20" r="1.2" fill="#ffffff"/>
+  <circle cx="38" cy="42" r="1.2" fill="#ffffff"/>
+</svg>

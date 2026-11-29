@@ -1,0 +1,281 @@
+{
+  "id": "skadis-enabler",
+  "name": "Skådis Enabler",
+  "version": "1.5.1",
+  "description": "Skådis pegboard generator, slot cutter, and peg attachment tool for SolidCraft.",
+  "capabilities": [
+    "commands@0.1"
+  ],
+  "runtime": {
+    "module": "plugin.wasm",
+    "entries": [
+      {
+        "name": "skadis-panel",
+        "kind": "command",
+        "effect": "edit",
+        "extensions": [],
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Skådis Board"
+          },
+          {
+            "kind": "ribbon",
+            "name": "Skådis Board"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-icon": "icons/board.svg",
+          "properties": {
+            "plane": {
+              "type": "string",
+              "enum": [
+                "XY",
+                "XZ",
+                "YZ"
+              ],
+              "default": "XY",
+              "description": "Standard plane orientation (XY: flat, XZ: upright front, YZ: upright side)"
+            },
+            "face": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 1,
+              "description": "Optional: pick face or plane in viewport (overrides plane dropdown)",
+              "items": {
+                "type": "object"
+              },
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "columns": {
+              "type": "integer",
+              "default": 5,
+              "description": "Number of slot columns (horizontal)"
+            },
+            "rows": {
+              "type": "integer",
+              "default": 4,
+              "description": "Number of slot rows (vertical)"
+            },
+            "thickness": {
+              "type": "number",
+              "default": 5.0,
+              "description": "Panel thickness in mm (standard: 5.0)"
+            },
+            "corner_radius": {
+              "type": "number",
+              "default": 10.0,
+              "minimum": 0.0,
+              "description": "Corner fillet radius in mm (0 for sharp square corners)"
+            },
+            "padding_x": {
+              "type": "number",
+              "default": 17.5,
+              "minimum": 0.0,
+              "description": "Left/right padding from board edges to first slots in mm (default: 17.5)"
+            },
+            "padding_y": {
+              "type": "number",
+              "default": 12.5,
+              "minimum": 0.0,
+              "description": "Top/bottom padding from board edges to first slots in mm (default: 12.5)"
+            },
+            "angle": {
+              "type": "number",
+              "default": 0.0,
+              "description": "Board rotation angle in degrees (0, 90, 180, 270)"
+            }
+          }
+        }
+      },
+      {
+        "name": "skadis-pegs",
+        "kind": "command",
+        "effect": "edit",
+        "extensions": [],
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Skådis Peg"
+          },
+          {
+            "kind": "ribbon",
+            "name": "Skådis Peg"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-icon": "icons/peg.svg",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "description": "Select planar face in viewport",
+              "items": {
+                "type": "object"
+              },
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "columns": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "description": "Number of peg columns (horizontal)"
+            },
+            "rows": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "description": "Number of peg rows (vertical)"
+            },
+            "clearance": {
+              "type": "number",
+              "default": 0.4,
+              "minimum": 0.0,
+              "description": "Fit clearance / shrink value in mm subtracted from dimensions (default: 0.4 mm)"
+            },
+            "angle": {
+              "type": "number",
+              "default": 0.0,
+              "description": "Peg rotation angle in degrees (0: hook points up, 90: right, 180: down, 270: left)"
+            },
+            "horizontal_offset": {
+              "type": "number",
+              "default": 0.0,
+              "description": "Horizontal offset across face in mm"
+            },
+            "vertical_offset": {
+              "type": "number",
+              "default": 0.0,
+              "description": "Vertical offset along face in mm"
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "join",
+                "new"
+              ],
+              "default": "join",
+              "description": "Combine operation: 'join' to part or 'new' body"
+            }
+          }
+        }
+      },
+      {
+        "name": "skadis-slots",
+        "kind": "command",
+        "effect": "edit",
+        "extensions": [],
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Skådis Slots"
+          },
+          {
+            "kind": "ribbon",
+            "name": "Skådis Slots"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-icon": "icons/slots.svg",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "description": "Select planar face in viewport",
+              "items": {
+                "type": "object"
+              },
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "columns": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "description": "Number of slot columns (horizontal)"
+            },
+            "rows": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "description": "Number of slot rows (vertical)"
+            },
+            "horizontal_offset": {
+              "type": "number",
+              "default": 17.5,
+              "description": "Horizontal offset across face in mm (standard Skådis padding: 17.5 mm)"
+            },
+            "vertical_offset": {
+              "type": "number",
+              "default": 12.5,
+              "description": "Vertical offset along face in mm (standard Skådis padding: 12.5 mm)"
+            },
+            "angle": {
+              "type": "number",
+              "default": 0.0,
+              "description": "Slot pattern rotation angle in degrees (0: vertical, 90: horizontal)"
+            }
+          }
+        }
+      }
+    ],
+    "commands": [
+      "document.inspect",
+      "parameters.add",
+      "parameters.change",
+      "selection.get",
+      "sketch.arc.three_point",
+      "sketch.cancel",
+      "sketch.create",
+      "sketch.finish",
+      "sketch.inspect",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.slot.overall",
+      "solid.box",
+      "solid.combine",
+      "solid.extrude",
+      "solid.fillet",
+      "timeline.delete",
+      "timeline.group"
+    ],
+    "limits": {
+      "fuel": 20000000,
+      "memory_mib": 64,
+      "deadline_ms": 10000
+    },
+    "permissions": {
+      "clock": false,
+      "command_groups": [],
+      "files": [],
+      "input_folder": false,
+      "net": false
+    }
+  }
+}
